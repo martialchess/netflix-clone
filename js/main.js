@@ -1,5 +1,4 @@
 // --- TRENDING CAROUSEL LOGIC ---
-// (No need for DOMContentLoaded wrapper if script is at bottom)
 
 const trendingContainer = document.querySelector('.trending-inner-container');
 const carousel = trendingContainer.querySelector('.trending-carousel');
