@@ -1,0 +1,1210 @@
+:root {
+    --primary-color: #e50914;
+    --dark-color: #141414;
+    --card-bg: Linear-gradient(135deg, #121212, #1a1a1a);
+    --primary: #4361ee;
+    --secondary: #3f37c9;
+}
+
+
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background: #000;
+    color: #999;
+}
+
+ul {
+    list-style: none;
+}
+
+h1, h2, h3, h4 {
+    color: white;
+}
+
+a {
+    color: white;
+    text-decoration: none;
+}
+
+p {
+    margin: 0.5rem 0;
+}
+
+img {
+    width: 100%;
+}
+
+.showcase {
+    width: 100%;
+    height: 93vh;
+    position: relative;
+    background: url('../img/background-main.jpg') no-repeat center center/cover;
+
+}
+
+/* Overlay: something that you can bring on top of other content screen/ section/ article */
+.showcase::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    background: rgba(0,0,0, 0.6);
+    /* box-shadow: inset 120px 100px 3000px black, inset -120px -100px 300px black; */
+    box-shadow: inset 120px 100px 220px rgba(0, 0, 0, 0.3),
+            inset -120px -100px 220px rgba(0, 0, 0, 0.3);
+}
+
+/* Header */
+.showcase-top {
+    position: relative;
+    height: 90px;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 3px 133px;
+    /* gap: 12px; */
+    width: calc(100% + 12px);
+    box-sizing: border-box;
+}
+
+.showcase-top img {
+    width: 190px;
+    height: auto;
+}
+
+/* .showcase-top a {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translate(-50%, -50%)
+} */
+
+.showcase-top .btn-rounded {
+    padding: 8px 16px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+.showcase-content {
+    position: relative;
+    z-index: 2;
+    height: calc(93vh - 90px); /*subtract header height*/
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    max-width: 700px;
+    padding: 0 1rem;
+}
+
+.showcase-content h1 {
+    display: block;
+    font-size: 3.5rem;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    font-weight: 750;
+}
+
+.showcase-content h2 {
+    color: white;
+    font-weight: 600;
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+}
+
+.showcase-content p {
+    color: white;
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Input + Button Container */
+.showcase-content .form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Input Container */
+.input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Base Input */
+.input-container input[type="email"] {
+  padding: 1.3rem 1rem; /* more top space for label */
+  font-size: 1rem;
+  width: 350px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  outline: none;
+  background: rgba(15, 15, 15, 0.4);
+  backdrop-filter: blur(4px);
+  color: white;
+  border-radius: 5px;
+  transition: all 0.9s ease;
+}
+
+/* Netflix-style outer glow on focus */
+.input-container input[type="email"]:focus {
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.4); /* expands slightly outward */
+  background: rgba(20, 20, 20, 0.6);
+}
+
+/* Placeholder disappears smoothly */
+.input-container input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+  transition: opacity 0.9s ease;
+  line-height: 1.5;
+}
+
+.input-container input:focus::placeholder {
+  opacity: 0;
+}
+
+/* Label */
+.input-container label {
+  position: absolute;
+  left: 12px;
+  top: 25%;
+  transform: translateY(-50%);
+  font-size: 0.8rem;
+  color: rgba(90, 90, 90, 0.9);
+  pointer-events: none;
+  background: rgba(15, 15,8 15, 0.5); /* so it blends into the field */
+  padding: 0 4px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  opacity: 0;
+}
+
+/* Label slides in when focused */
+.input-container input:focus + label,
+.input-container input:not(:placeholder-shown) + label {
+  top: 13px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  color: rgba(175, 170, 170, 0.9);
+  opacity: 1;
+}
+
+/* Netflix-style curve under hero */
+.curve-section {
+  -webkit-text-size-adjust: 100%;
+  font-family: Netflix Sans, Helvetica Neue, Segoe UI, Roboto, Ubuntu, sans-serif;
+  color: white;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  position: relative;
+  height: 6.25rem;
+  z-index: 1;
+}
+
+/* Core curve container */
+.curve-container {
+  position: absolute;
+  height: 100%;
+  top: 0;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  border: solid 0.25rem transparent;
+  border-top-left-radius: 50% 100%;
+  border-top-right-radius: 50% 100%;
+  border-bottom: none;
+  background: radial-gradient(
+                50% 500% at 50% -420%,
+                rgba(64, 97, 231, 0.4) 80%,
+                rgba(0, 0, 0, 0.1) 100%
+              ),
+              black;
+  background-clip: padding-box;
+  width: 200%;
+  left: -50%;
+}
+
+.curve-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  margin-top: -0.25rem; /* makes the gradient bleed slightly above the curve */
+  border-radius: inherit;
+  background: linear-gradient(
+    to right,
+    rgba(33, 13, 22, 1) 16%,
+    rgba(184, 40, 105, 1),
+    rgba(229, 9, 20, 1),
+    rgba(184, 40, 105, 1),
+    rgba(33, 13, 22, 1) 84%
+  );
+}
+
+/* Trending Section */
+
+/* =======================
+   🎬 TRENDING SECTION
+======================= */
+.trending {
+  position: relative;
+  padding: 3rem 4%;
+  background-color: #000;
+  color: #fff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.trending-head {
+  margin-bottom: 1.5rem;
+  z-index: 2;
+  width: 100%;
+  margin-left: 9rem;
+}
+
+.trending-head h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.trending-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  width: 100%;
+  margin-top: 1rem;
+  overflow: hidden;
+} 
+
+.trending-carousel {
+  display: flex;
+  gap: 2rem;
+  margin: 0;   /* reset invalid margin */
+  scroll-behavior: smooth;
+  padding: 0.9rem 0;
+  flex: 1;
+  scroll-snap-type: x mandatory;
+  overflow-x: auto;
+  max-width: calc((180px + 2rem) * 5); /* adjust for 5 items + gap */
+}
+
+
+.trending-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.trending-item {
+  position: relative;
+  flex: 0 0 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+  scroll-snap-align: start;
+}
+
+.trending-item:hover {
+  transform: scale(1.07);
+  z-index: 2;
+}
+
+.thumbnail-container {
+  position: relative;
+  width: 100%;
+  border-radius: 0.5rem;
+  overflow: visible;
+  background-color: #111;
+}
+
+.thumbnail {
+  width: 100%;
+  height: 250px;
+  background-size: cover;
+  background-position: center;
+  border-radius: inherit;
+  transition: transform 0.4s ease;
+}
+
+.trending-item:hover .thumbnail {
+  transform: scale(1.05);
+}
+
+/* === Rank Number Styling === */
+.rank-container {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 2;
+  transform: translateY(30%);
+  opacity: 1;
+  transition: all 0.4s ease;
+}
+
+/* Reveal rank when hovered */
+.trending-item:hover .rank-container {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.rank-outline,
+.rank-fill {
+  font-size: 5rem;
+  font-weight: 900;
+  line-height: 0.8;
+  position: absolute;
+  color: transparent;
+  -webkit-text-stroke: 4px #fff;
+}
+
+.rank-fill {
+  color: #000;
+  -webkit-text-stroke: 0;
+  z-index: 1;
+}
+
+/* === Scroll Buttons === */
+/* Styling the button */
+.scroll-btn {
+  /* Positioning as requested */
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+
+  /* Button dimensions and appearance */
+  width: 25px; /* Thin vertical rectangle */
+  height: 120px;
+  background-color: #242424;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+
+  /* Flexbox for centering the icon */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Styling the Font Awesome icon inside the button */
+.scroll-btn i {
+  /* Adjust the icon size and position */
+  font-size: 1rem;
+}
+
+/* Hover and active states for better user experience */
+.scroll-btn:hover {
+  background-color: #555;
+}
+
+.scroll-btn:active {
+  background-color: #000;
+}
+
+.prev-btn {
+  left: 0;
+  margin-left: -3rem;
+  display: none;
+}
+
+.next-btn {
+  right: 0;
+  margin-right: -3rem;
+  display: flex;
+}
+
+/* Reasons Section */
+.reasons {
+  background-color: #000;
+  color: #fff;
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.reasons-title {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+  margin-right: 800px;
+}
+
+.reasons-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.reason-card {
+  background: linear-gradient(149deg, #192247 0%, #210e17 96.86%);
+  position: relative;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  flex: 1 1 220px;
+  max-width: 250px;
+  text-align: left;
+  /* padding-bottom: 4px; */
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.reason-card p {
+  margin-bottom: 4rem; /* extra gap from bottom */
+}
+
+
+/* Bottom-right image */
+.reason-card img.card-vector {
+  position: absolute;
+  bottom: 50px;
+  right: 60px;
+  /* transform: translate(-10px, -10px); */
+  width: 60px;       /* adjust size per design */
+  height: 60px;
+  object-fit: contain;
+  pointer-events: none; /* so it doesn’t block clicks */
+  z-index: 1;           /* behind text if needed */
+}
+
+.reason-card svg {
+  width: 60px;
+  height: 60px;
+  position:absolute;
+  bottom: 1px;
+  right: 1px;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 1;
+  color: white; /* changes the SVG color */
+}
+
+.reason-card .reason-icon {
+  width: 50px;   /* control size */
+  height: 50px;  /* control size */
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.reason-card .reason-icon-1 {
+  width: 70px;   /* control size */
+  height: 70px;  /* control size */
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+
+.reason-card:hover {
+  background-color: #292929;
+  transform: translateY(-4px);
+}
+
+.reason-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.reason-card p {
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: #ccc;
+}
+
+
+/* FAQs */
+.faq {
+    background-color: #000;
+    color: #fff;
+    padding: 3rem 1.5rem;
+}
+
+.faq .container-sm {
+    max-width: 1070px;
+    margin: 0 auto;
+}
+
+/* Section Title */
+.faq h3 {
+    font-size: 2rem;
+    text-align: left;
+    margin-bottom: 2rem;
+}
+
+/* Each FAQ Group */
+.faq-group {
+    background-color: #2d2d2d;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    transition: background-color 0.3s ease;
+}
+
+/* Question Row */
+.faq-group-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 1.5rem;
+    cursor: pointer;
+    font-size: 1.1 rem;
+}
+
+.faq-group-header:hover {
+    background-color: #3a3a3a;
+}
+
+/* Answer Body (collapsed by default) */
+.faq-group-body {
+    max-height: 0;
+    overflow: hidden;
+    background-color: #2d2d2d;
+    transition: max-height 0.2s ease, padding 0.2s ease;
+    padding: 0 1.5rem;
+    border-top: 1px solid transparent;
+}
+
+/* When open (we'll toggle this with JS later */
+.faq-group-body.open {
+    max-height: 1000px;
+    padding: 1rem 1.5rem;
+    border-top: 1px solid #1f1f1f;
+}
+
+.faq-group-body p {
+    color: #ccc;
+    line-height: 1.6;
+}
+
+/* Icon Styling */
+.faq-group-header i {
+    font-size: 1.2rem;
+    transition: transform 0.2s ease;
+}
+
+/* Rotate icon when open */
+.faq-group-header.active i {
+    transform: rotate(180deg);
+}
+
+/* Input + Button Container footer */
+.membership .form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Input Container */
+.input-container-1 {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Base Input */
+.input-container-1 input[type="email"] {
+  padding: 1.3rem 1rem; /* more top space for label */
+  font-size: 1rem;
+  width: 550px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  outline: none;
+  background: rgba(15, 15, 15, 0.4);
+  backdrop-filter: blur(4px);
+  color: white;
+  border-radius: 5px;
+  transition: all 0.9s ease;
+}
+
+/* Netflix-style outer glow on focus */
+.input-container-1 input[type="email"]:focus {
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.4); /* expands slightly outward */
+  background: rgba(20, 20, 20, 0.6);
+}
+
+/* Placeholder disappears smoothly */
+.input-container-1 input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+  transition: opacity 0.9s ease;
+  line-height: 1.5;
+}
+
+.input-container-1 input:focus::placeholder {
+  opacity: 0;
+}
+
+/* Label */
+.input-container-1 label {
+  position: absolute;
+  left: 12px;
+  top: 25%;
+  transform: translateY(-50%);
+  font-size: 0.8rem;
+  color: rgba(90, 90, 90, 0.9);
+  pointer-events: none;
+  background: rgba(15, 15,8 15, 0.5); /* so it blends into the field */
+  padding: 0 4px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  opacity: 0;
+}
+
+/* Label slides in when focused */
+.input-container-1 input:focus + label,
+.input-container-1 input:not(:placeholder-shown) + label {
+  top: 13px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  color: rgba(175, 170, 170, 0.9);
+  opacity: 1;
+}
+
+
+
+
+
+
+.footer {
+    max-width: 75%;
+    margin: 1rem auto;
+    overflow: auto;
+}
+
+.footer, .footer a {
+    color: #999;
+    font-size: 0.9rem;
+}
+
+.footer p {
+    margin-bottom: 1.5rem;
+}
+
+.footer h5 {
+    margin-top: 2rem;
+    font-size: 1rem;
+}
+
+.footer .footer-cols {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-gap: 2rem;
+}
+
+.footer li {
+    line-height: 1.9;
+}
+
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: white;
+    /* padding: 0.4rem 1rem; */
+    font-size: 1rem;
+    text-align: center;
+    border: none;
+    cursor: pointer;
+    margin-right: 0.5rem;
+    outline: none;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.45);
+    border-radius: 5px;
+    /* border-radius: 0.25rem; */
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+.btn-rounded {
+    border-radius: 5px;
+}
+
+.btn-xl {
+    font-size: 1.5rem;
+    padding: 1.1rem 1rem;
+    font-weight: 600;
+}
+
+.btn-lg {
+    font-size: 1rem;
+    padding: 0.8rem 1.3rem;
+    text-transform: uppercase;
+}
+
+.btn-icon {
+    margin-left: 0.5rem;
+    /* font-weight: 400; */
+    /* font-size: 0.9em; */
+    /* opacity: 0.9; */
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 1180px) {
+
+  .trending {
+    padding: 2rem 1rem 1rem;
+    align-items: center;
+  }
+
+  .trending-head {
+    margin-left: 0;
+    text-align: left;
+    margin-bottom: 1rem;
+    margin-left: 1rem;
+  }
+
+  .trending-head h2 {
+    font-size: 1.2rem;
+  }
+  .reasons-container {
+    flex-direction: column;
+    align-items: center; /* make children take full width */
+    width: 100%;
+    max-width: 900px; /* optional, limits how wide they get */
+    margin: 0 auto; /* center container */
+  }
+
+  .reason-card {
+    width: 100%; /* fill available width */
+    max-width: 950px; /* keeps it from touching the screen edges */
+    height: 380px;
+    background: linear-gradient(149deg, #192247 0%, #210e17 96.86%);
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    text-align: left;
+    transition: background 0.3s ease, transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .reasons-title {
+    margin: 0 auto 1rem;
+    text-align: center;
+  }
+}
+
+
+@media (max-width: 1024px) {
+
+  .reason-card {
+  background: linear-gradient(149deg, #192247 0%, #210e17 96.86%);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  width: 850px;           /* fixed width */
+  height: 280px;          /* fixed height – adjust as needed */
+  text-align: left;
+  transition: background 0.3s ease, transform 0.3s ease;
+  display: flex;
+  flex-direction: column; /* ensures content stacks nicely */
+  /* justify-content: space-between; */
+}
+
+.reasons-title {
+  margin: 0 auto 1rem;
+  text-align: center;
+}
+}
+
+
+
+
+@media (max-width: 786px) {
+
+  .showcase {
+    height: 82dvh;
+    background-position: top center;
+  }
+
+  .showcase-top {
+    padding: 0.5rem 1.5rem;
+  }
+
+  .showcase-top img {
+    width: 130px;
+  }
+
+  .showcase-top .btn-rounded {
+    padding: 6px 12px;
+    font-size: 0.7rem;
+  }
+
+  .showcase-content {
+    height: auto;
+    padding: 0 1rem;
+    max-width: 95%;
+    margin-bottom: 0.1rem;
+    height: calc(80dvh - 90px);
+  }
+
+  .showcase-content h1 {
+    margin-top: 3.5rem;
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+
+  .showcase-content h2 {
+    font-size: 1rem;
+  }
+
+  .showcase-content p {
+    font-size: 0.9rem;
+    padding: 0 1.2rem;
+  }
+
+  /* .form {
+    flex-direction: column;
+    gap: 0.8rem;
+  } */
+
+  .form > * {
+    width: 100%;
+  }
+
+  .input-container input[type="email"] {
+    width: 100%;
+    max-width: 450px;
+    font-size: 0.9rem;
+    padding: 1rem;
+  }
+
+  .input-container label {
+    left: 10px;
+    font-size: 0.7rem;
+  }
+
+  .btn {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: white;
+    /* padding: 0.4rem 1rem; */
+    font-size: 1rem;
+    text-align: center;
+    border: none;
+    cursor: pointer;
+    margin-right: 0.5rem;
+    outline: none;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.45);
+    border-radius: 5px;
+    /* border-radius: 0.25rem; */
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+.btn-rounded {
+    border-radius: 5px;
+}
+
+.btn-xl {
+    font-size: 1rem;
+    padding: 1rem 1rem;
+    font-weight: 600;
+}
+
+  .curve-section {
+    height: 6rem; /* slightly shallower for small screens */
+    position: relative;
+    /* overflow: visible; */
+    z-index: 2;
+  }
+
+  .curve-container {
+    top: auto;
+    bottom: 0;
+    width: 200%; /* stretch a bit more for narrow width */
+    left: -50%;   /* keep curve centered */
+    border-top-left-radius: 60% 100%;
+    border-top-right-radius: 60% 100%;
+    background: radial-gradient(
+                  50% 500% at 50% -320%,
+                  rgba(64, 97, 231, 0.3) 80%,
+                  rgba(0, 0, 0, 0.1) 100%
+                ),
+                black;
+  }
+
+  .curve-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+    margin-top: -0.45rem;
+    background: linear-gradient(
+      to right,
+      rgba(33, 13, 22, 1) 16%,
+      rgba(184, 40, 105, 1),
+      rgba(229, 9, 20, 1),
+      rgba(184, 40, 105, 1),
+      rgba(33, 13, 22, 1) 90%
+    );
+  }
+
+  .trending {
+    padding: 2rem 1rem;
+    align-items: center;
+  }
+
+  .trending-head {
+    margin-left: 0;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+
+  .trending-head h2 {
+    font-size: 1.2rem;
+  }
+
+  .trending-wrapper {
+    gap: 1rem;
+  }
+
+  .trending-carousel {
+    gap: 1rem;
+    max-width: 100%;
+    overflow-x: scroll;
+    padding: 0.5rem 0;
+  }
+
+  .trending-item {
+    flex: 0 0 140px;
+  }
+
+  .thumbnail {
+    height: 180px;
+  }
+
+  .rank-outline,
+  .rank-fill {
+    font-size: 3.2rem;
+    -webkit-text-stroke: 3px #fff;
+  }
+
+  .scroll-btn {
+    display: none !important; /* no buttons on mobile, rely on swipe */
+  }
+
+  /* === REASONS === */
+  .reasons {
+    padding: 2rem 1rem;
+  }
+
+  .reasons-title {
+    font-size: 1.3rem;
+    margin-right: 0;
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .reasons-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .reason-card {
+    max-width: 90%;
+    text-align: center;
+    padding: 1.2rem;
+  }
+
+  .reason-card h3 {
+    font-size: 1.1rem;
+  }
+
+  .reason-card p {
+    font-size: 0.9rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .reason-card img.card-vector,
+  .reason-card svg,
+  .reason-card .reason-icon,
+  .reason-card .reason-icon-1 {
+    width: 45px;
+    height: 45px;
+    right: 15px;
+    bottom: 15px;
+  }
+
+  /* === FAQ === */
+  .faq {
+    padding: 2rem 1rem;
+  }
+
+  .faq h3 {
+    font-size: 1.4rem;
+    text-align: center;
+  }
+
+  .faq-group-header {
+    padding: 1rem;
+  }
+
+  .faq-group-body.open {
+    padding: 0.8rem 1rem;
+  }
+
+  /* === MEMBERSHIP INPUT === */
+  .membership .form {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .input-container-1 input[type="email"] {
+    width: 90%;
+    padding: 1rem;
+    font-size: 0.9rem;
+  }
+
+  /* === FOOTER === */
+  .footer {
+    max-width: 90%;
+    text-align: center;
+  }
+
+  .footer .footer-cols {
+    grid-template-columns: 1fr 1fr;
+    grid-gap: 1rem;
+  }
+
+  .footer p {
+    font-size: 0.85rem;
+  }
+
+  .footer h5 {
+    font-size: 0.9rem;
+  }
+}
+
+
+/* @media (max-width: 932px) {
+ .curve-section {
+    height: 6.8rem; 
+    position: relative;
+    overflow: visible;
+    margin-top: 12.5rem;
+    z-index: 2;
+  }
+
+  .curve-container {
+    top: auto;
+    bottom: 0;
+    left: -50%;  
+    border-top-left-radius: 60% 100%;
+    border-top-right-radius: 60% 100%;
+    background: radial-gradient(
+                  50% 500% at 50% -320%,
+                  rgba(64, 97, 231, 0.3) 80%,
+                  rgba(0, 0, 0, 0.1) 100%
+                ),
+                black;
+  }
+
+  .curve-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+    margin-top: -0.45rem;
+    background: linear-gradient(
+      to right,
+      rgba(33, 13, 22, 1) 16%,
+      rgba(184, 40, 105, 1),
+      rgba(229, 9, 20, 1),
+      rgba(184, 40, 105, 1),
+      rgba(33, 13, 22, 1) 90%
+    );
+  }
+
+  .trending {
+    padding: 2rem 1rem;
+    align-items: center;
+  }
+
+  .trending-head {
+    margin-left: 0;
+    text-align: center;
+    margin-bottom: 1rem;
+  }
+
+  .trending-head h2 {
+    font-size: 1.2rem;
+  }
+
+  .trending-wrapper {
+    gap: 1rem;
+  }
+
+  .trending-carousel {
+    gap: 1rem;
+    max-width: 100%;
+    overflow-x: scroll;
+    padding: 0.5rem 0;
+  }
+
+  .trending-item {
+    flex: 0 0 140px;
+  }
+
+  .thumbnail {
+    height: 180px;
+  }
+
+  .rank-outline,
+  .rank-fill {
+    font-size: 3.2rem;
+    -webkit-text-stroke: 3px #fff;
+  }
+
+  .scroll-btn {
+    display: none !important; 
+  }
+
+  html, body {
+  overflow-x: hidden;
+}
+
+} */
