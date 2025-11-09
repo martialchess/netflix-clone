@@ -100,7 +100,7 @@ img {
 .showcase-content {
     position: relative;
     z-index: 2;
-    height: calc(93vh - 90px); /*subtract header height*/
+    height: calc(93vh - 90px); 
     margin: 0 auto;
     display: flex;
     flex-direction: column;
@@ -264,9 +264,7 @@ img {
 
 /* Trending Section */
 
-/* =======================
-   🎬 TRENDING SECTION
-======================= */
+
 .trending {
   position: relative;
   padding: 3rem 4%;
@@ -390,10 +388,9 @@ img {
   z-index: 1;
 }
 
-/* === Scroll Buttons === */
+
 /* Styling the button */
 .scroll-btn {
-  /* Positioning as requested */
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
@@ -595,7 +592,7 @@ img {
     border-top: 1px solid transparent;
 }
 
-/* When open (we'll toggle this with JS later */
+/* When Open, will be toggled with JS */
 .faq-group-body.open {
     max-height: 1000px;
     padding: 1rem 1.5rem;
@@ -797,7 +794,7 @@ img {
     flex-direction: column;
     align-items: center; /* make children take full width */
     width: 100%;
-    max-width: 900px; /* optional, limits how wide they get */
+    max-width: 900px; /*  limits how wide they get */
     margin: 0 auto; /* center container */
   }
 
